@@ -20,6 +20,7 @@ sentence-transformers # For embeddings and the reranker
 # Frontend
 streamlit
 gTTS
+pydub
 audio-recorder-streamlit
 streamlit-mic-recorder # For audio input
 openai-whisper # For speech-to-text
