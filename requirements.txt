@@ -1,0 +1,29 @@
+# Core & Utilities
+requests
+python-dotenv
+fastapi
+uvicorn[standard] 
+pydantic
+
+# LlamaIndex Core & Integrations
+llama-index
+llama-index-llms-ollama
+llama-index-embeddings-huggingface
+llama-index-vector-stores-weaviate
+llama-index-readers-file 
+
+# Data Ingestion & Processing
+unstructured[pdf] # For PDF parsing
+weaviate-client>=4.6.0,<5.0.0 # Use a recent v4 version compatible with LlamaIndex
+sentence-transformers # For embeddings and the reranker
+
+# Frontend
+streamlit
+streamlit-mic-recorder # For audio input
+openai-whisper # For speech-to-text
+ffmpeg-python # Dependency for Whisper
+torch # Dependency for Whisper, Transformers, TTS
+pyttsx3 # For simple text-to-speech
+langdetect # For language detection
+transformers # For translation models
+sentencepiece # Dependency for some Transformers models
