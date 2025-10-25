@@ -1,0 +1,17 @@
+version: '3.4'
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.33.1
+    ports:
+      - "8080:8080" # For REST API
+      - "50051:50051" # For gRPC
+    restart: on-failure:0
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      DEFAULT_VECTORIZER_MODULE: 'none' # We will provide our own vectors
+      ENABLE_MODULES: 'text2vec-openai,text2vec-huggingface,reranker-huggingface' # Enable modules
+      CLUSTER_HOSTNAME: 'node1'
+      PERSISTENCE_DATA_PATH: './weaviate_data'
+    volumes:
+      - ./weaviate_data:/var/lib/weaviate
